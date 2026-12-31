@@ -5,6 +5,15 @@ Alle nennenswerten Änderungen an dieser Integration werden hier dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.2] – 2026-12-31
+
+### Geändert
+
+- Vorbereitung auf die Aufnahme in den Home Assistant Marketplace: Kategorie und
+  Integrationstyp im Manifest ergänzt. Am Verhalten der Integration ändert sich nichts.
+- Die MIT-Lizenz liegt jetzt als Datei bei, ebenso die des übernommenen
+  PyNoeSmartmeter-Clients.
+
 ## [1.1.1] – 2026-12-31
 
 ### Behoben
