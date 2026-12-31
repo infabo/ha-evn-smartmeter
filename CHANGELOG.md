@@ -9,7 +9,7 @@ die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Geändert
 
-- Die Integration heißt jetzt **„Smart Meter Verbrauchsimport für Netz NÖ (EVN)“**. Der Name
+- Die Integration heißt jetzt **„Smart Meter Verbrauchsimport für Netz NÖ“**. Der Name
   beschreibt, was sie tut, und wirkt nicht mehr wie ein Produkt von EVN. Domain,
   Statistik-IDs, Sensoren und der Dienst `evn_smartmeter.reset_statistics` bleiben
   unverändert, bestehende Dashboards und Automatisierungen laufen weiter.
