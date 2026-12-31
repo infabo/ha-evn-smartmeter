@@ -23,7 +23,7 @@ Importiert Stromverbrauchsdaten deines Smart Meters als **externe Statistiken** 
 ## Installation (HACS)
 
 1. **HACS** öffnen → Integrationen → ⋮ (drei Punkte oben rechts) → **Benutzerdefinierte Repositories**
-2. URL eingeben: `https://github.com/infabo/ha-evn-smartmeter`
+2. URL eingeben: `https://github.com/infabo/ha-smartmeter-netz-noe`
 3. Kategorie: **Integration** → Hinzufügen
 4. „Smart Meter Verbrauchsimport für Netz NÖ“ suchen und installieren
 5. **Home Assistant neu starten**

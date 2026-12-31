@@ -13,6 +13,8 @@ die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
   beschreibt, was sie tut, und wirkt nicht mehr wie ein Produkt von EVN. Domain,
   Statistik-IDs, Sensoren und der Dienst `evn_smartmeter.reset_statistics` bleiben
   unverändert, bestehende Dashboards und Automatisierungen laufen weiter.
+- Das Repository heißt jetzt `infabo/ha-smartmeter-netz-noe`. GitHub leitet alte Links
+  weiter.
 - Das Icon ist jetzt grau statt rot.
 - Die README weist gleich am Anfang darauf hin, dass das Projekt inoffiziell ist.
 

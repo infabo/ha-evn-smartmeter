@@ -5,10 +5,10 @@
   "codeowners": ["@infabo"],
   "config_flow": true,
   "dependencies": ["recorder"],
-  "documentation": "https://github.com/infabo/ha-evn-smartmeter",
+  "documentation": "https://github.com/infabo/ha-smartmeter-netz-noe",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/infabo/ha-evn-smartmeter/issues",
+  "issue_tracker": "https://github.com/infabo/ha-smartmeter-netz-noe/issues",
   "requirements": [],
   "version": "1.1.3"
 }
