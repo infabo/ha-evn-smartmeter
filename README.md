@@ -1,7 +1,9 @@
-# EVN Smart Meter – Home Assistant Integration
+# Smart Meter Verbrauchsimport für Netz NÖ (EVN)
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![HA Version](https://img.shields.io/badge/HA-2026.1%2B-blue.svg)](https://www.home-assistant.io/)
+
+> **Inoffizielles Projekt.** Es besteht keine Verbindung zu EVN AG oder Netz Niederösterreich GmbH, und das Projekt wird von ihnen weder unterstützt noch geprüft. „EVN“ und „Netz NÖ“ dienen nur dazu, das Portal zu benennen, dessen Daten importiert werden. Marken gehören ihren jeweiligen Inhabern. Nutzung auf eigene Verantwortung.
 
 Inoffizielle Home Assistant Integration für das [EVN / Netz Niederösterreich Smart Meter Portal](https://smartmeter.netz-noe.at/).
 
@@ -23,13 +25,13 @@ Importiert Stromverbrauchsdaten deines Smart Meters als **externe Statistiken** 
 1. **HACS** öffnen → Integrationen → ⋮ (drei Punkte oben rechts) → **Benutzerdefinierte Repositories**
 2. URL eingeben: `https://github.com/infabo/ha-evn-smartmeter`
 3. Kategorie: **Integration** → Hinzufügen
-4. „EVN Smart Meter" suchen und installieren
+4. „Smart Meter Verbrauchsimport für Netz NÖ (EVN)“ suchen und installieren
 5. **Home Assistant neu starten**
 
 ## Einrichtung
 
 1. **Einstellungen** → **Geräte & Dienste** → **Integration hinzufügen**
-2. Nach „EVN Smart Meter" suchen
+2. Nach „Smart Meter Verbrauchsimport für Netz NÖ (EVN)“ suchen
 3. Zugangsdaten für [smartmeter.netz-noe.at](https://smartmeter.netz-noe.at/) eingeben
 4. Fertig! Die Sensoren werden automatisch erstellt und der erste Datenimport startet sofort.
 
@@ -88,7 +90,3 @@ Die Integration folgt dem Muster der [enelgrid](https://github.com/sathia-musso/
 ## Lizenz
 
 MIT License
-
-## Disclaimer
-
-Dies ist kein offizielles Produkt von EVN oder Netz Niederösterreich GmbH. Nutzung auf eigene Verantwortung.

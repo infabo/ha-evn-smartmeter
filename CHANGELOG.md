@@ -5,6 +5,17 @@ Alle nennenswerten Änderungen an dieser Integration werden hier dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.3] – 2026-12-31
+
+### Geändert
+
+- Die Integration heißt jetzt **„Smart Meter Verbrauchsimport für Netz NÖ (EVN)“**. Der Name
+  beschreibt, was sie tut, und wirkt nicht mehr wie ein Produkt von EVN. Domain,
+  Statistik-IDs, Sensoren und der Dienst `evn_smartmeter.reset_statistics` bleiben
+  unverändert, bestehende Dashboards und Automatisierungen laufen weiter.
+- Das Icon ist jetzt grau statt rot.
+- Die README weist gleich am Anfang darauf hin, dass das Projekt inoffiziell ist.
+
 ## [1.1.2] – 2026-12-31
 
 ### Geändert

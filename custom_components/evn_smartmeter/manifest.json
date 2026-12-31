@@ -1,6 +1,6 @@
 {
   "domain": "evn_smartmeter",
-  "name": "EVN Smart Meter",
+  "name": "Smart Meter Verbrauchsimport für Netz NÖ (EVN)",
   "categories": ["energy.meters_monitoring"],
   "codeowners": ["@infabo"],
   "config_flow": true,
@@ -10,5 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/infabo/ha-evn-smartmeter/issues",
   "requirements": [],
-  "version": "1.1.2"
+  "version": "1.1.3"
 }
