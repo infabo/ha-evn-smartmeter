@@ -5,6 +5,13 @@ Alle nennenswerten Änderungen an dieser Integration werden hier dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.1] – 2026-12-31
+
+### Behoben
+
+- **Verbindung schlug mit `CERTIFICATE_VERIFY_FAILED` fehl.** Das Portal liefert sein
+  Intermediate-Zertifikat nicht mehr mit, die Integration bringt es jetzt selbst mit.
+
 ## [1.1.0] – 2026-09-20
 
 Sammelrelease aus einem vollständigen Code-Review der Codebasis. 23 Befunde wurden

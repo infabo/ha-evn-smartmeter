@@ -8,8 +8,7 @@ Changes from upstream:
 - Removed aiofiles/asyncio/requests dependencies
 - Replaced print() with logging
 - Added proper session lifecycle management
-- Use Home Assistant's prebuilt SSL context instead of letting httpx
-  load the CA bundle on the event loop
+- Moved the HTTP client setup to http_client.py
 """
 
 from __future__ import annotations
@@ -22,9 +21,9 @@ from typing import Any
 import httpx
 
 from homeassistant.core import HomeAssistant
-from homeassistant.util.ssl import get_default_context
 
 from .errors import SmartmeterLoginError, SmartmeterConnectionError
+from .http_client import create_portal_client
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,16 +62,7 @@ class Smartmeter:
             self._session = None
 
         _LOGGER.debug("Starting new session and authenticating")
-        # Home Assistant builds its client SSL context at import time, so
-        # passing it in keeps httpx from loading the CA bundle on the event
-        # loop. The client is created here rather than through
-        # helpers.httpx_client.create_async_httpx_client because that helper
-        # wraps aclose() in a deprecation warning and registers a shutdown
-        # listener per client, neither of which suits a per-run client that
-        # must keep its own login cookies.
-        session = httpx.AsyncClient(
-            verify=get_default_context(), timeout=30.0
-        )
+        session = await create_portal_client(self._hass)
         auth_data = {"user": self._username, "pwd": self._password}
 
         _AUTH_RETRY_DELAYS = (0, 5, 15)  # seconds before each attempt
