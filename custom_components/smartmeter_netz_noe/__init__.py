@@ -1,4 +1,4 @@
-"""EVN Smart Meter integration for Home Assistant."""
+"""Smart Meter Netz NÖ integration for Home Assistant."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from homeassistant.util import slugify
 from .const import CONF_STATISTIC_ID, DOMAIN, LEGACY_STATISTIC_ID
 
 if TYPE_CHECKING:
-    from .sensor import EVNSmartmeterMonthlySensor, EVNSmartmeterSensor
+    from .sensor import SmartmeterMonthlySensor, SmartmeterSensor
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -21,14 +21,14 @@ PLATFORMS = ["sensor"]
 
 
 @dataclass
-class EVNRuntimeData:
+class SmartmeterRuntimeData:
     """Per-entry objects shared between platform and services."""
 
-    import_sensor: EVNSmartmeterSensor
-    monthly_sensor: EVNSmartmeterMonthlySensor
+    import_sensor: SmartmeterSensor
+    monthly_sensor: SmartmeterMonthlySensor
 
 
-type EVNConfigEntry = ConfigEntry[EVNRuntimeData]
+type SmartmeterConfigEntry = ConfigEntry[SmartmeterRuntimeData]
 
 
 def statistic_id_for_username(username: str) -> str:
@@ -59,8 +59,8 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: EVNConfigEntry) -> bool:
-    """Set up EVN Smart Meter from a config entry."""
+async def async_setup_entry(hass: HomeAssistant, entry: SmartmeterConfigEntry) -> bool:
+    """Set up Smart Meter Netz NÖ from a config entry."""
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     @callback
@@ -89,7 +89,7 @@ async def _async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: EVNConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: SmartmeterConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok and not any(

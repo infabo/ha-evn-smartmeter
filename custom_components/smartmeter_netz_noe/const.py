@@ -1,6 +1,6 @@
-"""Constants for the EVN Smart Meter integration."""
+"""Constants for the Smart Meter Netz NÖ integration."""
 
-DOMAIN = "evn_smartmeter"
+DOMAIN = "smartmeter_netz_noe"
 
 CONF_FETCH_HOUR_START = "fetch_hour_start"
 CONF_FETCH_HOUR_END = "fetch_hour_end"

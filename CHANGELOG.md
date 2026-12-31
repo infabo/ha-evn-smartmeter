@@ -5,6 +5,39 @@ Alle nennenswerten Änderungen an dieser Integration werden hier dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.0.0] – 2026-12-31
+
+Die Integration bekommt einen neuen Namen und eine neue Domain. **Sie muss deshalb neu
+eingerichtet werden.**
+
+### ⚠️ Vor dem Update lesen
+
+Home Assistant sieht die neue Domain als eigene Integration. Einstellungen und Statistiken
+werden nicht übernommen, der erste Import holt die im Portal verfügbare Historie neu.
+
+1. Unter **Geräte & Dienste** den alten Eintrag „EVN Smart Meter“ löschen.
+2. In HACS auf 2.0.0 aktualisieren.
+3. Den alten Ordner `custom_components/evn_smartmeter` löschen, falls er noch vorhanden ist.
+4. Home Assistant neu starten und „Smart Meter Verbrauchsimport für Netz NÖ“ einrichten.
+5. Im Energy Dashboard `smartmeter_netz_noe:consumption` statt `evn_smartmeter:consumption`
+   auswählen und Automatisierungen auf die neuen Sensoren und den Dienst
+   `smartmeter_netz_noe.reset_statistics` umstellen.
+
+Die alte Statistik `evn_smartmeter:consumption` wird nicht gelöscht, aber nicht mehr
+fortgeschrieben. Beide Statistiken nicht gleichzeitig im Energy Dashboard verwenden, sonst
+zählt der Verbrauch doppelt.
+
+### Geändert
+
+- Die Integration heißt jetzt **„Smart Meter Verbrauchsimport für Netz NÖ“**. Der Name
+  beschreibt, was sie tut, und wirkt nicht mehr wie ein Produkt von EVN.
+- Die Domain ist `smartmeter_netz_noe` statt `evn_smartmeter`. Gerät, Sensoren, Statistik
+  und Dienst heißen entsprechend.
+- Das Repository heißt jetzt `infabo/ha-smartmeter-netz-noe`. GitHub leitet alte Links
+  weiter.
+- Das Icon ist jetzt grau statt rot.
+- Die README weist gleich am Anfang darauf hin, dass das Projekt inoffiziell ist.
+
 ## [1.1.2] – 2026-12-31
 
 ### Geändert

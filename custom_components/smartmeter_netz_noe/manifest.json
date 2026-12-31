@@ -1,0 +1,14 @@
+{
+  "domain": "smartmeter_netz_noe",
+  "name": "Smart Meter Verbrauchsimport für Netz NÖ",
+  "categories": ["energy.meters_monitoring"],
+  "codeowners": ["@infabo"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/infabo/ha-smartmeter-netz-noe",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/infabo/ha-smartmeter-netz-noe/issues",
+  "requirements": [],
+  "version": "2.0.0-rc.1"
+}

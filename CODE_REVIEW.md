@@ -1,4 +1,4 @@
-# Codebase-Review: EVN Smart Meter
+# Codebase-Review: Smart Meter Netz NÖ
 
 Datum: 19. September 2026 (konsolidiert aus zwei unabhängigen Reviews vom 18. und 19. September 2026)  
 Geprüfter Commit: `be7c92e`  
@@ -12,7 +12,7 @@ Die Befunde 1 bis 8 stammen aus dem ersten Review, die Befunde 9 bis 23 aus dem 
 
 **Status:** behoben in Commit `16fbd7a`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:300` — `save_to_home_assistant()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:300` — `save_to_home_assistant()`
 
 Die Ermittlung des Ausgangswerts berücksichtigt nur die Stunde unmittelbar vor dem Importfenster. Fehlt diese Stunde, beginnt die Berechnung bei null, obwohl ältere Statistiken vorhanden sind.
 
@@ -28,9 +28,9 @@ Die Ermittlung des Ausgangswerts berücksichtigt nur die Stunde unmittelbar vor 
 
 **Status:** behoben in Commit `e37e8d4`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:287` — `save_to_home_assistant()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:287` — `save_to_home_assistant()`
 
-Alle Konfigurationseinträge verwenden die Statistik-ID `evn_smartmeter:consumption`. Der Konfigurationsdialog erlaubt jedoch mehrere Konten mit unterschiedlichen Benutzernamen.
+Alle Konfigurationseinträge verwenden die Statistik-ID `smartmeter_netz_noe:consumption`. Der Konfigurationsdialog erlaubt jedoch mehrere Konten mit unterschiedlichen Benutzernamen.
 
 **Auswirkung und Reproduktion:** Zwei getrennte Konten schreiben unter derselben Statistik-ID. Dadurch überschneiden sich ihre Zeitstempel, und ihre Importe verwenden gemeinsame kumulative Ausgangswerte.
 
@@ -40,11 +40,11 @@ Alle Konfigurationseinträge verwenden die Statistik-ID `evn_smartmeter:consumpt
 
 **Status:** behoben in Commit `4f41a1b`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:329` — `save_to_home_assistant()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:329` — `save_to_home_assistant()`
 
 Der Import addiert Stunden zu einem lokalen Mitternachtswert ohne Zeitzoneninformation und konvertiert das Ergebnis anschließend nach UTC. Bei Zeitumstellungen entspricht diese lokale Stundenfolge nicht der tatsächlich verstrichenen Zeit.
 
-**Auswirkung und Reproduktion:** Mit der Zeitzone `Europe/Vienna` und dem Verhalten von Home Assistant 2026.1.0 erzeugte ein Frühjahrstag mit 92 Viertelstundenintervallen nur 22 unterschiedliche stündliche Zeitstempel. Bei einem Herbsttag mit 100 Intervallen überschnitt sich der letzte Zeitstempel mit dem Folgetag. Diese Szenarien wurden mit synthetischen Intervallarrays geprüft; das tatsächliche Format der EVN-Antworten an Umstellungstagen wurde nicht live verifiziert.
+**Auswirkung und Reproduktion:** Mit der Zeitzone `Europe/Vienna` und dem Verhalten von Home Assistant 2026.1.0 erzeugte ein Frühjahrstag mit 92 Viertelstundenintervallen nur 22 unterschiedliche stündliche Zeitstempel. Bei einem Herbsttag mit 100 Intervallen überschnitt sich der letzte Zeitstempel mit dem Folgetag. Diese Szenarien wurden mit synthetischen Intervallarrays geprüft; das tatsächliche Format der Portal-Antworten an Umstellungstagen wurde nicht live verifiziert.
 
 **Empfehlung:** Die Zeitstempel der Intervalle verwenden oder die verstrichene Zeit ausgehend von einem korrekt bestimmten Tagesbeginn in UTC fortschreiben.
 
@@ -54,7 +54,7 @@ Der Import addiert Stunden zu einem lokalen Mitternachtswert ohne Zeitzoneninfor
 
 **Status:** behoben in Commit `aca2fc1`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:369` — `_update_monthly()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:369` — `_update_monthly()`
 
 Die Berechnung summiert ausschließlich `all_data_by_date`. Bei inkrementellen Importen enthält diese Struktur nur einen Teil des Monats, nicht den gesamten bisherigen Monatsverbrauch.
 
@@ -66,7 +66,7 @@ Die Berechnung summiert ausschließlich `all_data_by_date`. Bei inkrementellen I
 
 **Status:** behoben in Commit `6526abc`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/smartmeter.py:209` — `get_consumption_per_day()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/smartmeter.py:209` — `get_consumption_per_day()`
 
 Verbindungsfehler werden in leere Ergebnisse umgewandelt. Der Import behandelt diese als fehlende Verbrauchsdaten und meldet einen erfolgreichen Durchlauf. Dadurch wird die geplante Wiederholungslogik nicht ausgelöst. Zusätzlich fängt `_fetch_days()` Ausnahmen ab, ohne den Durchlauf als fehlgeschlagen zu markieren.
 
@@ -78,7 +78,7 @@ Verbindungsfehler werden in leere Ergebnisse umgewandelt. Der Import behandelt d
 
 **Status:** behoben in Commit `b1aa39b`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/smartmeter.py:119` — `_call_api()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/smartmeter.py:119` — `_call_api()`
 
 Die Schleife erlaubt nur einen Durchlauf. Nach einer HTTP-401-Antwort erfolgt zwar eine erneute Anmeldung, anschließend wird der Zähler jedoch auf eins erhöht. Damit endet die Schleife unmittelbar in einer Ausnahme.
 
@@ -90,7 +90,7 @@ Die Schleife erlaubt nur einen Durchlauf. Nach einer HTTP-401-Antwort erfolgt zw
 
 **Status:** behoben in Commit `2ca5bfa`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:223` — `async_update()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:223` — `async_update()`
 
 Ein leeres Ergebnis für den bisher vergangenen Teil des laufenden Monats wird bereits als Ende der gesamten verfügbaren Historie interpretiert.
 
@@ -104,7 +104,7 @@ Ein leeres Ergebnis für den bisher vergangenen Teil des laufenden Monats wird b
 
 **Status:** behoben in Commit `411f446`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:254` — `async_update()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:254` — `async_update()`
 
 Der Import ändert `_state`, veröffentlicht den neuen Zustand aber nicht. Start, Timer und Reset-Service rufen `async_update()` direkt auf. Gleichzeitig ist Polling für diesen Sensor deaktiviert.
 
@@ -118,9 +118,9 @@ Der Import ändert `_state`, veröffentlicht den neuen Zustand aber nicht. Start
 
 **Status:** behoben in Commit `7c59ae0`. Das Löschen der Statistik kam bereits mit `16fbd7a`, das Aufräumen von Service und Sensor-Verweisen mit `e37e8d4`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/__init__.py:22-33` — `handle_reset_statistics()`; `custom_components/evn_smartmeter/__init__.py:45-53` — `async_unload_entry()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/__init__.py:22-33` — `handle_reset_statistics()`; `custom_components/smartmeter_netz_noe/__init__.py:45-53` — `async_unload_entry()`
 
-Der Service setzt nur ein Flag, das beim nächsten Lauf `last_stats` ignoriert. Vorhandene Statistikzeilen werden nicht entfernt, sondern per Upsert überschrieben. Zeilen außerhalb des neu ermittelten Zeitraums bleiben bestehen. Der Service wird beim Unload nie deregistriert, und der Sensor-Verweis in `hass.data["evn_smartmeter_sensor"]` wird nicht entfernt.
+Der Service setzt nur ein Flag, das beim nächsten Lauf `last_stats` ignoriert. Vorhandene Statistikzeilen werden nicht entfernt, sondern per Upsert überschrieben. Zeilen außerhalb des neu ermittelten Zeitraums bleiben bestehen. Der Service wird beim Unload nie deregistriert, und der Sensor-Verweis in `hass.data["smartmeter_netz_noe_sensor"]` wird nicht entfernt.
 
 **Auswirkung:** Nach einem Reimport mit kürzerer Historie bleiben alte Zeilen mit höherer Summe stehen (siehe Befund 1). Nach einem Unload zeigt der Service auf eine entladene Entität, ein Aufruf löst einen Fetch auf einer nicht mehr registrierten Entität aus.
 
@@ -130,7 +130,7 @@ Der Service setzt nur ein Flag, das beim nächsten Lauf `last_stats` ignoriert. 
 
 **Status:** behoben in Commit `9462b70`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:264-267` — `async_update()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:264-267` — `async_update()`
 
 Bei `SmartmeterLoginError` wird nur der interne Status auf `Login error` gesetzt. Es wird weder eine Reparatur ausgelöst noch der Nutzer benachrichtigt. Der Config Flow bietet keinen Reauth-Schritt.
 
@@ -142,7 +142,7 @@ Bei `SmartmeterLoginError` wird nur der interne Status auf `Login error` gesetzt
 
 **Status:** behoben in Commit `320ebe3`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:184` und `sensor.py:277` — `async_update()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:184` und `sensor.py:277` — `async_update()`
 
 Ein Service-Aufruf, der Startfetch und der geplante Fetch können gleichzeitig laufen. Jeder Lauf setzt `self._api` neu; das `finally` des zuerst endenden Laufs schließt den Client, den der andere Lauf gerade benutzt.
 
@@ -154,7 +154,7 @@ Ein Service-Aufruf, der Startfetch und der geplante Fetch können gleichzeitig l
 
 **Status:** behoben in Commit `2438333`. Die `unique_id` kam bereits mit `e37e8d4`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:138-145` — `EVNSmartmeterSensor.__init__()`; `sensor.py:383-390` — `EVNSmartmeterMonthlySensor.__init__()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:138-145` — `SmartmeterSensor.__init__()`; `sensor.py:383-390` — `SmartmeterMonthlySensor.__init__()`
 
 Keine der beiden Entitäten setzt `_attr_unique_id`. Der Monatssensor erzwingt stattdessen eine hartkodierte `entity_id`.
 
@@ -166,7 +166,7 @@ Keine der beiden Entitäten setzt `_attr_unique_id`. Der Monatssensor erzwingt s
 
 **Status:** behoben in Commit `4f41a1b` zusammen mit Befund 3.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:204` und `sensor.py:368`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:204` und `sensor.py:368`
 
 `date.today()` liefert das Datum der Systemzeitzone des Hosts, nicht der in Home Assistant konfigurierten Zeitzone.
 
@@ -178,7 +178,7 @@ Keine der beiden Entitäten setzt `_attr_unique_id`. Der Monatssensor erzwingt s
 
 **Status:** behoben in Commit `b58165c`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:57` — `async_setup_entry()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:57` — `async_setup_entry()`
 
 Der erste Fetch nach Start oder Reload läuft über `hass.async_create_task`, der Rückgabewert wird nicht ausgewertet, und der Task ist nicht an den Config Entry gebunden.
 
@@ -190,7 +190,7 @@ Der erste Fetch nach Start oder Reload läuft über `hass.async_create_task`, de
 
 **Status:** behoben in Commit `bb4c4e5`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:258-262` — `async_update()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:258-262` — `async_update()`
 
 Ein leeres Ergebnis wird als erfolgreicher Lauf gewertet und liefert `True`. Das Portal stellt die Vortagswerte jedoch häufig erst im Laufe des Vormittags bereit.
 
@@ -202,7 +202,7 @@ Ein leeres Ergebnis wird als erfolgreicher Lauf gewertet und liefert `True`. Das
 
 **Status:** behoben in Commit `b58165c` zusammen mit Befund 14.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:95-96` — `_schedule_next_fetch()`; `sensor.py:129-130` — `_schedule_retry()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:95-96` — `_schedule_next_fetch()`; `sensor.py:129-130` — `_schedule_retry()`
 
 Jede Planung registriert ihre Abmeldefunktion per `entry.async_on_unload(unsub)`. Nach dem Auslösen bleibt der Eintrag in der Liste des Config Entry erhalten.
 
@@ -214,7 +214,7 @@ Jede Planung registriert ihre Abmeldefunktion per `entry.async_on_unload(unsub)`
 
 **Status:** behoben in Commit `f03df3c`. Statt `create_async_httpx_client` wird HAs vorgefertigter SSL-Kontext genutzt, weil der Helfer `aclose()` mit einer Warnung umhüllt und pro Client einen Shutdown-Listener registriert.
 
-**Fundstelle:** `custom_components/evn_smartmeter/smartmeter.py:60` — `authenticate()`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/smartmeter.py:60` — `authenticate()`
 
 Der Client wird per `asyncio.to_thread(httpx.AsyncClient)` erzeugt, um das Laden der SSL-Zertifikate aus dem Event Loop zu halten.
 
@@ -226,7 +226,7 @@ Der Client wird per `asyncio.to_thread(httpx.AsyncClient)` erzeugt, um das Laden
 
 **Status:** behoben in Commit `bbda49f`. Gesetzt auf die in der README dokumentierte Version 2026.1.0; die verifizierte technische Untergrenze liegt bei 2025.11.0.
 
-**Fundstelle:** `hacs.json:4`; `custom_components/evn_smartmeter/sensor.py:340-345`
+**Fundstelle:** `hacs.json:4`; `custom_components/smartmeter_netz_noe/sensor.py:340-345`
 
 `hacs.json` nennt Home Assistant 2024.1.0 als Minimum. `StatisticMeanType` und `unit_class` in `StatisticMetaData` sowie der `OptionsFlow` ohne `config_entry`-Konstruktor setzen etwa 2025.10 voraus. Die README nennt 2026.1.
 
@@ -248,7 +248,7 @@ Die README nennt einen festen Abruf um 06:00 über `async_track_time_change`, ei
 
 **Status:** behoben in Commit `30b75bb`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/services.yaml`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/services.yaml`
 
 Name und Beschreibung stehen direkt in der YAML-Datei. Aktuelle Integrationen definieren diese Texte unter `services` in `strings.json` und den Übersetzungen.
 
@@ -260,9 +260,9 @@ Name und Beschreibung stehen direkt in der YAML-Datei. Aktuelle Integrationen de
 
 **Status:** behoben in Commit `bb4c4e5` zusammen mit Befund 15. Die verbleibenden Warnungen betreffen echte Fehler oder löschende Operationen.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:198` und `sensor.py:255`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:198` und `sensor.py:255`
 
-„Force reimport“ und „EVN import complete“ werden mit `_LOGGER.warning` protokolliert.
+„Force reimport“ und „Import complete“ werden mit `_LOGGER.warning` protokolliert.
 
 **Auswirkung:** Jeder erfolgreiche Tageslauf erzeugt eine Warnung im Home-Assistant-Log und überdeckt echte Warnungen.
 
@@ -272,7 +272,7 @@ Name und Beschreibung stehen direkt in der YAML-Datei. Aktuelle Integrationen de
 
 **Status:** behoben in Commit `f81227f`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/sensor.py:147-149` und `sensor.py:392-394` — `state`; `sensor.py:387` — `_attr_state_class`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/sensor.py:147-149` und `sensor.py:392-394` — `state`; `sensor.py:387` — `_attr_state_class`
 
 Beide Entitäten überschreiben `state` statt `native_value`. Der Monatssensor setzt `_attr_state_class` als String `"total_increasing"` statt `SensorStateClass.TOTAL_INCREASING`.
 
@@ -284,7 +284,7 @@ Beide Entitäten überschreiben `state` statt `native_value`. Der Monatssensor s
 
 **Status:** behoben in Commit `2b43868`.
 
-**Fundstelle:** `custom_components/evn_smartmeter/smartmeter.py:132-137` — `get_user_details()`; `smartmeter.py:213-239` — `get_consumption_for_month()`; `smartmeter.py:52` — `except (httpx.RequestError, TypeError)`; `custom_components/evn_smartmeter/__init__.py:19` — `hass.data[DOMAIN][entry.entry_id]`
+**Fundstelle:** `custom_components/smartmeter_netz_noe/smartmeter.py:132-137` — `get_user_details()`; `smartmeter.py:213-239` — `get_consumption_for_month()`; `smartmeter.py:52` — `except (httpx.RequestError, TypeError)`; `custom_components/smartmeter_netz_noe/__init__.py:19` — `hass.data[DOMAIN][entry.entry_id]`
 
 Die beiden API-Methoden werden nirgends aufgerufen. Der `TypeError` im Except-Zweig hat keinen erkennbaren Auslöser. `hass.data[DOMAIN][entry.entry_id]` wird gesetzt, aber nie gelesen.
 
@@ -298,5 +298,5 @@ Die beiden API-Methoden werden nirgends aufgerufen. Der `TypeError` im Except-Zw
 - Die im ersten Review genannten acht Reproduktionstests liegen nicht im Repository.
 - Die Befunde 9 bis 23 sowie die Ergänzungen zu Befund 1 und 7 beruhen auf Code-Analyse ohne Reproduktionstests.
 - Im Repository war keine Testsuite vorhanden. Home Assistant war in der Prüfungsumgebung nicht installiert.
-- Es fand kein Test in einer laufenden Home-Assistant-Instanz und kein Zugriff auf ein echtes EVN-Konto statt.
+- Es fand kein Test in einer laufenden Home-Assistant-Instanz und kein Zugriff auf ein echtes Portal-Konto statt.
 - Der Anwendungscode wurde nicht verändert. Diese Markdown-Datei dokumentiert ausschließlich das Review.

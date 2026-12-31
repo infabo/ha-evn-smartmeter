@@ -1,4 +1,4 @@
-"""EVN/Netz NÖ Smart Meter API client.
+"""Netz NÖ Smart Meter API client.
 
 Vendored and cleaned up from pynoesmartmeter by David Illichmann (MIT License).
 https://github.com/Xlinx64/PyNoeSmartmeter

@@ -1,6 +1,6 @@
-"""Sensor platform for EVN Smart Meter integration.
+"""Sensor platform for Smart Meter Netz NÖ integration.
 
-Imports consumption data from the EVN/Netz NÖ Smart Meter portal as
+Imports consumption data from the Netz NÖ Smart Meter portal as
 external statistics, following the pattern used by the official elvia
 integration (homeassistant/components/elvia/importer.py).
 """
@@ -34,7 +34,7 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.event import async_track_point_in_time
 from homeassistant.util import dt as dt_util
 
-from . import EVNRuntimeData
+from . import SmartmeterRuntimeData
 from .const import (
     DOMAIN,
     CONF_FETCH_HOUR_START,
@@ -62,18 +62,18 @@ def _device_info(entry) -> DeviceInfo:
         identifiers={(DOMAIN, entry.entry_id)},
         entry_type=DeviceEntryType.SERVICE,
         manufacturer="Netz Niederösterreich",
-        name=f"EVN Smart Meter ({entry.data[CONF_USERNAME]})",
+        name=f"Smart Meter Netz NÖ ({entry.data[CONF_USERNAME]})",
         configuration_url="https://smartmeter.netz-noe.at/",
     )
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    """Set up EVN Smart Meter sensors from a config entry."""
-    consumption_sensor = EVNSmartmeterSensor(hass, entry)
-    monthly_sensor = EVNSmartmeterMonthlySensor(entry)
+    """Set up Smart Meter Netz NÖ sensors from a config entry."""
+    consumption_sensor = SmartmeterSensor(hass, entry)
+    monthly_sensor = SmartmeterMonthlySensor(entry)
 
     # Shared with the reset service and the import sensor
-    entry.runtime_data = EVNRuntimeData(
+    entry.runtime_data = SmartmeterRuntimeData(
         import_sensor=consumption_sensor, monthly_sensor=monthly_sensor
     )
 
@@ -100,8 +100,8 @@ _SUM_LOOKBACKS = (
 )
 
 
-class EVNSmartmeterSensor(SensorEntity):
-    """Import sensor: fetches EVN data and saves to HA external statistics."""
+class SmartmeterSensor(SensorEntity):
+    """Import sensor: fetches portal data and saves to HA external statistics."""
 
     _attr_should_poll = False
 
@@ -112,7 +112,7 @@ class EVNSmartmeterSensor(SensorEntity):
         self._username = entry.data[CONF_USERNAME]
         self._password = entry.data[CONF_PASSWORD]
         self._statistic_id = entry.data[CONF_STATISTIC_ID]
-        self._attr_name = "EVN Smart Meter Import"
+        self._attr_name = "Smart Meter Netz NÖ Import"
         self._attr_unique_id = f"{entry.entry_id}_import"
         self._attr_device_info = _device_info(entry)
         self._attr_native_value = None
@@ -211,7 +211,7 @@ class EVNSmartmeterSensor(SensorEntity):
             self._start_run(self._async_timed_run(attempt))
 
         self._unsub_timer = async_track_point_in_time(self.hass, _fire, when)
-        _LOGGER.debug("Next EVN run scheduled at %s", when.isoformat())
+        _LOGGER.debug("Next run scheduled at %s", when.isoformat())
 
     async def _async_timed_run(self, attempt: int) -> None:
         """Run a scheduled import and queue the follow-up."""
@@ -251,7 +251,7 @@ class EVNSmartmeterSensor(SensorEntity):
         """Retry a failed fetch up to _MAX_RETRIES times, _RETRY_DELAY_MINUTES apart."""
         if attempt > _MAX_RETRIES:
             _LOGGER.warning(
-                "EVN fetch failed after %d retries; giving up until next scheduled run",
+                "Fetch failed after %d retries; giving up until next scheduled run",
                 _MAX_RETRIES,
             )
             self._schedule_next_fetch()
@@ -259,7 +259,7 @@ class EVNSmartmeterSensor(SensorEntity):
 
         retry_at = dt_util.now() + timedelta(minutes=_RETRY_DELAY_MINUTES)
         _LOGGER.warning(
-            "EVN fetch failed; scheduling retry %d/%d at %s",
+            "Fetch failed; scheduling retry %d/%d at %s",
             attempt,
             _MAX_RETRIES,
             retry_at.strftime("%H:%M"),
@@ -297,7 +297,7 @@ class EVNSmartmeterSensor(SensorEntity):
         return data
 
     async def async_update(self) -> bool:
-        """Fetch EVN data and save to HA statistics.
+        """Fetch portal data and save to HA statistics.
 
         Returns True when the run completed (success or permanent error that
         should not be retried), False on transient connection errors.
@@ -408,7 +408,7 @@ class EVNSmartmeterSensor(SensorEntity):
                 rebuilt = True
                 self._set_status("Imported")
                 _LOGGER.info(
-                    "EVN import complete: %d days imported", len(all_day_data)
+                    "Import complete: %d days imported", len(all_day_data)
                 )
             else:
                 _LOGGER.info("No consumption data found")
@@ -432,7 +432,7 @@ class EVNSmartmeterSensor(SensorEntity):
             return True
 
         except SmartmeterLoginError:
-            _LOGGER.error("EVN login failed, check credentials")
+            _LOGGER.error("Login failed, check credentials")
             self._set_status("Login error")
             # Ask the user for new credentials instead of failing silently
             # every day; retrying the same rejected password is pointless.
@@ -443,7 +443,7 @@ class EVNSmartmeterSensor(SensorEntity):
             self._set_status("Connection error")
             return False  # transient — caller may retry
         except Exception as err:
-            _LOGGER.exception("Failed to update EVN data: %s", err)
+            _LOGGER.exception("Failed to update portal data: %s", err)
             self._set_status("Error")
             return True  # unknown — do not retry
         finally:
@@ -492,7 +492,7 @@ class EVNSmartmeterSensor(SensorEntity):
 
         1. Determine the cumulative sum baseline from the last statistic
            before the import window (or 0 on a fresh import)
-        2. Aggregate 15-min EVN intervals into hourly buckets
+        2. Aggregate 15-min portal intervals into hourly buckets
         3. Build one list of StatisticData, call async_add_external_statistics once
 
         With clear_existing=True the stored statistic is dropped first so a
@@ -518,7 +518,7 @@ class EVNSmartmeterSensor(SensorEntity):
         # Build all statistics in one list
         statistics: list[StatisticData] = []
         for day_date, values in sorted(all_data_by_date.items()):
-            # EVN provides 15-min intervals; HA requires hourly timestamps.
+            # The portal provides 15-min intervals; HA requires hourly timestamps.
             # Bucket by elapsed hours since local midnight and add them to
             # the UTC day start. On DST days the portal delivers 92 or 100
             # intervals; counting elapsed time keeps every hour unique and
@@ -542,7 +542,7 @@ class EVNSmartmeterSensor(SensorEntity):
                     StatisticMetaData(
                         mean_type=StatisticMeanType.NONE,
                         has_sum=True,
-                        name=f"EVN Smart Meter Consumption ({self._username})",
+                        name=f"Smart Meter Netz NÖ Consumption ({self._username})",
                         source=DOMAIN,
                         statistic_id=statistic_id,
                         unit_class="energy",
@@ -595,7 +595,7 @@ class EVNSmartmeterSensor(SensorEntity):
             _LOGGER.warning("Failed to update monthly sensor: %s", err)
 
 
-class EVNSmartmeterMonthlySensor(SensorEntity):
+class SmartmeterMonthlySensor(SensorEntity):
     """Monthly cumulative total sensor."""
 
     def __init__(self, entry):
@@ -603,9 +603,9 @@ class EVNSmartmeterMonthlySensor(SensorEntity):
         # entity registry as a suggestion, so installations that predate the
         # registry entry keep their id and further accounts get a suffix.
         # Entity._attr_suggested_object_id does not exist, do not use it.
-        self.entity_id = "sensor.evn_smartmeter_monthly_consumption"
+        self.entity_id = "sensor.smartmeter_netz_noe_monthly_consumption"
         self._attr_unique_id = f"{entry.entry_id}_monthly"
-        self._attr_name = "EVN Smart Meter Monthly Consumption"
+        self._attr_name = "Smart Meter Netz NÖ Monthly Consumption"
         self._attr_device_info = _device_info(entry)
         self._attr_device_class = SensorDeviceClass.ENERGY
         # The value restarts at 0 each month; total_increasing tells the

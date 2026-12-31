@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "EVN Smart Meter Login",
+        "title": "Smart meter portal login",
         "description": "Enter your credentials for smartmeter.netz-noe.at",
         "data": {
           "username": "Username",
@@ -10,10 +10,10 @@
         }
       },
       "reauth_confirm": {
-        "title": "Re-authenticate EVN Smart Meter",
+        "title": "Re-authenticate with the smart meter portal",
         "description": "The password for {username} was rejected by smartmeter.netz-noe.at. Enter the current password.",
         "data": {
-          "password": "[%key:component::evn_smartmeter::config::step::user::data::password%]"
+          "password": "Password"
         }
       }
     },
@@ -45,7 +45,7 @@
   "services": {
     "reset_statistics": {
       "name": "Reset statistics",
-      "description": "Deletes the stored EVN Smart Meter statistics and reimports the complete history from the portal."
+      "description": "Deletes the stored consumption statistics and reimports the complete history from the portal."
     }
   }
 }
