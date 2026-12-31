@@ -3,15 +3,15 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/)
 [![HA Version](https://img.shields.io/badge/HA-2026.1%2B-blue.svg)](https://www.home-assistant.io/)
 
-> **Inoffizielles Projekt.** Es besteht keine Verbindung zu EVN AG oder Netz Niederösterreich GmbH, und das Projekt wird von ihnen weder unterstützt noch geprüft. „EVN“ und „Netz NÖ“ dienen nur dazu, das Portal zu benennen, dessen Daten importiert werden. Marken gehören ihren jeweiligen Inhabern. Nutzung auf eigene Verantwortung.
+> **Inoffizielles Projekt.** Es besteht keine Verbindung zu Netz Niederösterreich GmbH oder EVN AG, und das Projekt wird von ihnen weder unterstützt noch geprüft. „Netz NÖ“ dient nur dazu, das Portal zu benennen, dessen Daten importiert werden. Marken gehören ihren jeweiligen Inhabern. Nutzung auf eigene Verantwortung.
 
-Inoffizielle Home Assistant Integration für das [EVN / Netz Niederösterreich Smart Meter Portal](https://smartmeter.netz-noe.at/).
+Inoffizielle Home Assistant Integration für das [Netz Niederösterreich Smart Meter Portal](https://smartmeter.netz-noe.at/).
 
 Importiert Stromverbrauchsdaten deines Smart Meters als **externe Statistiken** in Home Assistant – kompatibel mit dem **Energy Dashboard**.
 
 ## Features
 
-- 📊 **Externer Statistik-Import** – stündliche Verbrauchsdaten (kWh) als HA-Statistik (`evn_smartmeter:consumption`), kompatibel mit dem Energy Dashboard
+- 📊 **Externer Statistik-Import** – stündliche Verbrauchsdaten (kWh) als HA-Statistik (`smartmeter_netz_noe:consumption`), kompatibel mit dem Energy Dashboard
 - 📅 **Monatsverbrauch** – Verbrauch des laufenden Monats als Sensor (kWh), berechnet aus den gespeicherten Statistiken
 - 🕕 **Täglicher Fetch im Zeitfenster** – zu einer zufälligen Minute zwischen 05:00 und 07:00, per Optionen einstellbar
 - 🔄 **Sofortiger Fetch bei Start und Reload** – Daten werden auch beim Neuladen der Integration abgerufen
@@ -41,7 +41,7 @@ Der erste Import holt die gesamte im Portal verfügbare Historie, Monat für Mon
 
 Unter **Konfigurieren** lässt sich das Zeitfenster für den täglichen Abruf einstellen. Der genaue Zeitpunkt wird innerhalb des Fensters zufällig gewählt, damit nicht alle Installationen gleichzeitig auf das Portal zugreifen. Voreinstellung ist 05:00 bis 07:00.
 
-### Dienst `evn_smartmeter.reset_statistics`
+### Dienst `smartmeter_netz_noe.reset_statistics`
 
 Löscht die gespeicherten Statistiken und importiert die vollständige Historie neu. Nützlich, wenn die kumulative Summe durch Datenlücken verfälscht wurde.
 
@@ -49,18 +49,18 @@ Löscht die gespeicherten Statistiken und importiert die vollständige Historie 
 
 1. **Einstellungen** → **Dashboards** → **Energie**
 2. Unter „Stromnetz" → **Verbrauch hinzufügen**
-3. Statistik `evn_smartmeter:consumption` auswählen
+3. Statistik `smartmeter_netz_noe:consumption` auswählen
 4. Speichern
 
-Bei mehreren Konten trägt das zuerst eingerichtete Konto die ID `evn_smartmeter:consumption`, jedes weitere `evn_smartmeter:consumption_<benutzername>`.
+Bei mehreren Konten trägt das zuerst eingerichtete Konto die ID `smartmeter_netz_noe:consumption`, jedes weitere `smartmeter_netz_noe:consumption_<benutzername>`.
 
 ## Sensoren & Statistiken
 
 | Name | Typ | Beschreibung | Einheit |
 |------|-----|-------------|---------|
-| EVN Smart Meter Import | Sensor | Zeigt den Import-Status (`Imported`, `No data`, `Login error`, `Connection error`, `Error`) | – |
-| EVN Smart Meter Monthly Consumption | Sensor | Verbrauch des laufenden Monats | kWh |
-| evn_smartmeter:consumption | Externe Statistik | Stündliche Verbrauchsdaten für das Energy Dashboard | kWh |
+| Smart Meter Netz NÖ Import | Sensor | Zeigt den Import-Status (`Imported`, `No data`, `Login error`, `Connection error`, `Error`) | – |
+| Smart Meter Netz NÖ Monthly Consumption | Sensor | Verbrauch des laufenden Monats | kWh |
+| smartmeter_netz_noe:consumption | Externe Statistik | Stündliche Verbrauchsdaten für das Energy Dashboard | kWh |
 
 Beide Sensoren hängen an einem Gerät pro Konto und lassen sich damit einem Bereich zuordnen.
 
@@ -68,7 +68,7 @@ Beide Sensoren hängen an einem Gerät pro Konto und lassen sich damit einem Ber
 
 Die Integration folgt dem Muster der [enelgrid](https://github.com/sathia-musso/enelgrid) Integration:
 
-- Die 15-Minuten-Intervalle der EVN API werden zu **stündlichen** Werten aggregiert (HA-Statistiken erfordern Top-of-Hour-Timestamps)
+- Die 15-Minuten-Intervalle der Portal-API werden zu **stündlichen** Werten aggregiert (HA-Statistiken erfordern Top-of-Hour-Timestamps)
 - Die Stundenstempel werden als verstrichene Zeit ab lokaler Mitternacht berechnet, damit die Zeitumstellung keine doppelten oder fehlenden Stunden erzeugt
 - Daten werden als **externe Statistiken** gespeichert (`async_add_external_statistics`), nicht als Entity-States
 - Der Import-Sensor (`should_poll = False`) triggert keine automatischen Updates – nur der Timer, der Start und der Reset-Dienst lösen Fetches aus

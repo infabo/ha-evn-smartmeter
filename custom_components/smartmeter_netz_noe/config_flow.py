@@ -1,4 +1,4 @@
-"""Config flow for EVN Smart Meter integration."""
+"""Config flow for Smart Meter Netz NÖ integration."""
 
 from __future__ import annotations
 
@@ -47,15 +47,15 @@ _HOUR_SELECTOR = NumberSelector(
 )
 
 
-class EVNSmartmeterConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for EVN Smart Meter."""
+class SmartmeterConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Handle a config flow for Smart Meter Netz NÖ."""
 
     VERSION = 2
 
     @staticmethod
     @callback
     def async_get_options_flow(config_entry) -> OptionsFlow:
-        return EVNSmartmeterOptionsFlow()
+        return SmartmeterOptionsFlow()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -85,7 +85,7 @@ class EVNSmartmeterConfigFlow(ConfigFlow, domain=DOMAIN):
                 if statistic_id in taken:
                     statistic_id = statistic_id_for_username(username)
                 return self.async_create_entry(
-                    title=f"EVN Smart Meter ({username})",
+                    title=f"Smart Meter Netz NÖ ({username})",
                     data={**user_input, CONF_STATISTIC_ID: statistic_id},
                 )
             errors["base"] = error
@@ -147,7 +147,7 @@ class EVNSmartmeterConfigFlow(ConfigFlow, domain=DOMAIN):
         return None
 
 
-class EVNSmartmeterOptionsFlow(OptionsFlow):
+class SmartmeterOptionsFlow(OptionsFlow):
     """Options flow: configure the daily fetch time window."""
 
     async def async_step_init(
