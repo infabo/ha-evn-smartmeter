@@ -13,7 +13,7 @@
         "title": "Re-authenticate EVN Smart Meter",
         "description": "The password for {username} was rejected by smartmeter.netz-noe.at. Enter the current password.",
         "data": {
-          "password": "Password"
+          "password": "[%key:component::evn_smartmeter::config::step::user::data::password%]"
         }
       }
     },
